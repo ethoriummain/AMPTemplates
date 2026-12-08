@@ -1,0 +1,9 @@
+[
+    {
+        "Protocol": "UDP",
+        "Port": 4200,
+        "Ref": "ServerPort",
+        "Name": "Game Port",
+        "Description": "UDP port for direct-connect and Steam-advertised Bannerlord Co-op traffic"
+    }
+]

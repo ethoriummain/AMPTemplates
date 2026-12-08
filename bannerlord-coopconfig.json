@@ -1,0 +1,143 @@
+[
+    {
+        "DisplayName": "Accept EULA",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Automatically accept the Bannerlord Co-op Dedicated Server EULA (EULA.md) on startup (--accept-eula). Required for headless startup.",
+        "Keywords": "eula,accept,license",
+        "FieldName": "AcceptEula",
+        "InputType": "checkbox",
+        "ParamFieldName": "AcceptEula",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "True",
+        "Required": false,
+        "EnumValues": {
+            "True": "--accept-eula",
+            "False": ""
+        }
+    },
+    {
+        "DisplayName": "Region",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Server region advertised to players (--region)",
+        "Keywords": "region,eu,na,as,oc,sa,af",
+        "FieldName": "Region",
+        "InputType": "enum",
+        "ParamFieldName": "Region",
+        "DefaultValue": "EU",
+        "Required": true,
+        "EnumValues": {
+            "EU": "Europe (EU)",
+            "NA": "North America (NA)",
+            "AS": "Asia (AS)",
+            "OC": "Oceania (OC)",
+            "SA": "South America (SA)",
+            "AF": "Africa (AF)"
+        }
+    },
+    {
+        "DisplayName": "Save Name",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Save to host from 'server-data/Game Saves' (without .sav extension). Created from default_new_game.sav if it does not exist.",
+        "Keywords": "save,saveName,world",
+        "FieldName": "saveName",
+        "InputType": "text",
+        "ParamFieldName": "saveName",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "saveauto1",
+        "Placeholder": "saveauto1",
+        "Required": true,
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Autosave Interval",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Minutes between world autosaves (0 disables autosaving)",
+        "Keywords": "autosave,autosaveMinutes,interval",
+        "FieldName": "autosaveMinutes",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "1440",
+        "ParamFieldName": "autosaveMinutes",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "5",
+        "Placeholder": "5",
+        "Suffix": "minutes",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Connection password (up to 128 characters). Leave empty for no password.",
+        "Keywords": "password,pass",
+        "FieldName": "password",
+        "InputType": "password",
+        "ParamFieldName": "password",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Steam Discoverability",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Advertise this server on Steam when a logged-in Steam client is available. Disable for direct-connect only.",
+        "Keywords": "steam,lobby,discoverability",
+        "FieldName": "steam",
+        "InputType": "checkbox",
+        "ParamFieldName": "steam",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "True": "true",
+            "False": "false"
+        }
+    },
+    {
+        "DisplayName": "Write Log File",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Write server output to server-data/logs/coop-server-*.log (newest 10 kept).",
+        "Keywords": "log,logFile",
+        "FieldName": "logFile",
+        "InputType": "checkbox",
+        "ParamFieldName": "logFile",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "True": "true",
+            "False": "false"
+        }
+    },
+    {
+        "DisplayName": "Player Limit (Display)",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players displayed in the AMP status tab (visual only).",
+        "Keywords": "maximum,players,limit",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "ParamFieldName": "$MaxUsers",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "16",
+        "Placeholder": "16",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Additional Launch Arguments",
+        "Category": "Bannerlord Co-op:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Additional CLI arguments passed to BannerlordCoopServer.exe",
+        "Keywords": "custom,arguments,args",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "ParamFieldName": "CustomArgs",
+        "DefaultValue": "",
+        "EnumValues": {}
+    }
+]

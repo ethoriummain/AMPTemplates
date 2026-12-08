@@ -1,0 +1,11 @@
+[
+    {
+        "ConfigFile": "server-data/server-config.json",
+        "AutoMap": true,
+        "ConfigType": "json",
+        "ConfigFormat": "",
+        "SettingMappings": {
+            "port": "$ServerPort"
+        }
+    }
+]

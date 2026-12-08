@@ -1,0 +1,32 @@
+[
+    {
+        "UpdateStageName": "Create Wine Prefix Directory",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}.wine",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Create Server Directory",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullBaseDir}}",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Download and Extract Bannerlord Co-op Server (Linux)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"set -e; ARCHIVE=\\\"{{$FullRootDir}}bannerlordcoop-server.7z\\\"; TMPDIR=\\\"{{$FullRootDir}}tmp_extract\\\"; rm -rf \\\"$TMPDIR\\\" && mkdir -p \\\"$TMPDIR\\\"; echo \\\"Downloading Bannerlord Co-op Dedicated Server...\\\"; curl -fSL -o \\\"$ARCHIVE\\\" \\\"https://bannerlordcoop.com/download/server\\\"; echo \\\"Extracting archive...\\\"; 7z x -y \\\"$ARCHIVE\\\" -o\\\"$TMPDIR\\\" >/dev/null; SRC=\\\"$TMPDIR\\\"; SUBDIRS=($(find \\\"$TMPDIR\\\" -mindepth 1 -maxdepth 1 -type d)); if [[ ${#SUBDIRS[@]} -eq 1 && -f \\\"${SUBDIRS[0]}/BannerlordCoopServer.exe\\\" ]]; then SRC=\\\"${SUBDIRS[0]}\\\"; fi; mkdir -p \\\"{{$FullBaseDir}}server-data\\\"; if [[ -d \\\"$SRC/server-data\\\" ]]; then cp -rn \\\"$SRC/server-data/\\\"* \\\"{{$FullBaseDir}}server-data/\\\" 2>/dev/null || true; rm -rf \\\"$SRC/server-data\\\"; fi; cp -af \\\"$SRC/\\\"* \\\"{{$FullBaseDir}}\\\"; rm -rf \\\"$TMPDIR\\\" \\\"$ARCHIVE\\\"; echo \\\"Bannerlord Co-op Dedicated Server installed.\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Download and Extract Bannerlord Co-op Server (Windows)",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $archive='{{$FullRootDir}}bannerlordcoop-server.7z'; $tmp='{{$FullRootDir}}tmp_extract'; if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $sevenZip = (Get-Command 7z -ErrorAction SilentlyContinue).Source; if (-not $sevenZip -and (Test-Path 'C:\\Program Files\\7-Zip\\7z.exe')) { $sevenZip = 'C:\\Program Files\\7-Zip\\7z.exe' }; if (-not $sevenZip) { throw '7-Zip (7z.exe) is required to extract the .7z archive on Windows.' }; Write-Host 'Downloading Bannerlord Co-op Dedicated Server...'; curl.exe -fSL -o $archive 'https://bannerlordcoop.com/download/server'; Write-Host 'Extracting archive...'; & $sevenZip x -y $archive ('-o' + $tmp) | Out-Null; $src = $tmp; $subs = Get-ChildItem -Path $tmp -Directory; if ($subs.Count -eq 1 -and (Test-Path (Join-Path $subs[0].FullName 'BannerlordCoopServer.exe'))) { $src = $subs[0].FullName }; $base = '{{$FullBaseDir}}'; $sdTarget = Join-Path $base 'server-data'; New-Item -ItemType Directory -Force -Path $sdTarget | Out-Null; $sdSrc = Join-Path $src 'server-data'; if (Test-Path $sdSrc) { Copy-Item -Path (Join-Path $sdSrc '*') -Destination $sdTarget -Recurse -Force:$false -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force $sdSrc }; Get-ChildItem -Path $src | ForEach-Object { Copy-Item -Path $_.FullName -Destination $base -Recurse -Force }; Remove-Item -Recurse -Force $tmp, $archive; Write-Host 'Bannerlord Co-op Dedicated Server installed.'\"",
+        "SkipOnFailure": false
+    }
+]
